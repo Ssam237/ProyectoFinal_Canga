@@ -19,18 +19,28 @@ export const CartProvider = ({ children }) => {
     }, [cart]);
 
     const addItem = (item, quantity) => {
-        const existingItem = cart.find(cartItem => cartItem.id === item.id);
-        if (existingItem) {
-            setCart(cart.map(cartItem =>
-                cartItem.id === item.id
-                    ? { ...existingItem, quantity: existingItem.quantity + quantity }
-                    : cartItem
-            ));
-        } else {
-            setCart([...cart, { ...item, quantity }]);
-        }
-        toast.success('Producto agregado al carrito');
-    };
+    const existingItem = cart.find(cartItem => cartItem.id === item.id);
+    const totalQuantity = existingItem ? existingItem.quantity + quantity : quantity;
+
+    if (totalQuantity > item.Stock) {
+        toast.error('No hay suficiente stock disponible para este producto');
+        return;
+    }
+    if (item.Stock === 0) {
+        toast.error('Producto agotado');
+        return;
+    }
+    if (existingItem) {
+        setCart(cart.map(cartItem =>
+            cartItem.id === item.id
+                ? { ...existingItem, quantity: totalQuantity }
+                : cartItem
+        ));
+    } else {
+        setCart([...cart, { ...item, quantity }]);
+    }
+    toast.success('Producto agregado al carrito');
+};
 
     const removeItem = (id) => {
         setCart(cart.filter(item => item.id !== id));

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import ItemDetail from '../ItemDetail/ItemDetail';
-import { db } from '../../firebase/config'; // Import your Firebase config
+import { db } from '../../firebase/config'; 
 import { doc, getDoc } from 'firebase/firestore';
 
 const ItemDetailContainer = () => {
@@ -12,7 +12,7 @@ const ItemDetailContainer = () => {
     useEffect(() => {
         const fetchItem = async () => {
             try {
-                const itemDoc = doc(db, 'products', id); // Assuming 'products' is your collection name
+                const itemDoc = doc(db, 'products', id); 
                 const itemData = await getDoc(itemDoc);
                 if (itemData.exists()) {
                     setItem({ id: itemData.id, ...itemData.data() });

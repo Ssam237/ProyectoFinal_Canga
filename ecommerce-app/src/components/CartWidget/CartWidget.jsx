@@ -1,7 +1,6 @@
 import React, { useContext } from 'react';
 import { CartContext } from '../../context/CartContext';
-import cartIcon from '../../assets/cart-icon.png'; // Assuming you have a cart icon image in the assets folder
-
+import cartIcon from '../../assets/cart-icon.png'; 
 const CartWidget = () => {
     const { cartItems } = useContext(CartContext);
     const totalItems = cartItems.reduce((acc, item) => acc + item.quantity, 0);
